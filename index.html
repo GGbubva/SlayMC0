@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SlayMC - Edycja 1</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      background: #05070a;
+      color: white;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: radial-gradient(circle at top, rgba(0,255,255,0.15), transparent 60%),
+                  radial-gradient(circle at bottom, rgba(0,180,255,0.1), transparent 60%);
+      z-index: -1;
+    }
+
+    header {
+      padding: 60px 20px;
+      text-align: center;
+      background: linear-gradient(90deg, #00ffff, #0066ff);
+      color: black;
+      font-weight: bold;
+      letter-spacing: 2px;
+      animation: glow 3s infinite alternate;
+    }
+
+    @keyframes glow {
+      from { filter: brightness(1); }
+      to { filter: brightness(1.3); }
+    }
+
+    nav {
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+      background: #0a0f14;
+      padding: 15px;
+      position: sticky;
+      top: 0;
+      border-bottom: 1px solid #00ffff33;
+      flex-wrap: wrap;
+    }
+
+    nav a {
+      color: #00ffff;
+      text-decoration: none;
+      padding: 10px 15px;
+      border-radius: 8px;
+      transition: 0.3s;
+    }
+
+    nav a:hover {
+      background: #00ffff22;
+      box-shadow: 0 0 10px #00ffff;
+    }
+
+    section {
+      padding: 80px 20px;
+      max-width: 900px;
+      margin: auto;
+    }
+
+    .card {
+      background: rgba(255,255,255,0.03);
+      border: 1px solid #00ffff22;
+      padding: 30px;
+      border-radius: 15px;
+      box-shadow: 0 0 20px rgba(0,255,255,0.1);
+      transition: 0.4s;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 0 30px rgba(0,255,255,0.3);
+    }
+
+    h2 {
+      color: #00ffff;
+      margin-bottom: 15px;
+    }
+
+    footer {
+      text-align: center;
+      padding: 30px;
+      border-top: 1px solid #00ffff22;
+      color: #aaa;
+    }
+
+    input {
+      padding: 10px;
+      border-radius: 8px;
+      border: none;
+      margin-top: 10px;
+      width: 200px;
+    }
+
+    button {
+      padding: 10px 15px;
+      margin-top: 10px;
+      border: none;
+      background: #00ffff;
+      color: black;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .hidden {
+      display: none;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>SlayMC - Edycja 1</h1>
+  <p>Dynamiczny serwer Minecraft</p>
+</header>
+
+<nav>
+  <a href="#info">Co to jest SlayMC</a>
+  <a href="#roleplay">Na czym polega</a>
+  <a href="#discord">Discord</a>
+  <a href="#admin">👑 Panel Administratora</a>
+</nav>
+
+<section id="info">
+  <div class="card">
+    <h2>Co to jest SlayMC?</h2>
+    <p>
+      SlayMC to serwer Minecraft inspirowany klimatem QSMP, jednak nie jest jego kopią ani nie posiada modów 1:1.
+      Serwer działa przez aplikację Modrinth, a nie poprzez tradycyjne IP.
+      <br><br>
+      Aby dołączyć, wymagane jest posiadanie oryginalnej (Premium) wersji Minecrafta.
+      Dodatkowo każdy gracz musi dołączyć na nasz Discord i zapoznać się z regulaminem.
+      <br><br>
+      Wstęp możliwy po wygraniu rekrutacji.
+    </p>
+  </div>
+</section>
+
+<section id="roleplay">
+  <div class="card">
+    <h2>Na czym polega SlayMC?</h2>
+    <p>
+      SlayMC to serwer roleplay, gdzie gracze mogą tworzyć własne państwa, rozwijać je oraz budować ekonomię opartą na walucie serwerowej.
+      <br><br>
+      Serwer inspirowany jest QSMP. Możesz tworzyć państwa, rozwijać terytorium i brać udział w RP.
+      <br><br>
+      Tereny są przydzielane przez właściciela po zgłoszeniu obszaru (A–B), który jest mapowany i publikowany jako PNG.
+    </p>
+  </div>
+</section>
+
+<section id="discord">
+  <div class="card">
+    <h2>Discord</h2>
+    <p>
+      SlayMC posiada własny Discord. Każdy gracz musi do niego dołączyć i zaakceptować regulamin.
+      <br><br>
+      Wszystkie zasady są obowiązkowe (Discord + serwer).
+      <br><br>
+      Rekrutacja odbywa się co tydzień lub dwa tygodnie.
+      <br><br>
+      Konsekwencje za łamanie zasad są surowe.
+      <br><br>
+      🔗 <a href="https://discord.gg/8pqjM3PK" target="_blank" style="color:#00ffff; text-decoration:underline;">Kliknij tutaj, aby dołączyć na Discord</a>
+    </p>
+  </div>
+</section>
+
+<section id="admin">
+  <div class="card">
+    <h2>👑 Panel Administratora</h2>
+    <p>Wpisz kod dostępu:</p>
+    <input type="password" id="code" placeholder="Wpisz kod" />
+    <br>
+    <button onclick="checkCode()">Zaloguj</button>
+
+    <div id="panel" class="hidden">
+      <h3>Panel aktywny</h3>
+      <p>Witamy administratorze 👑</p>
+      <ul>
+        <li>Zarządzanie graczami</li>
+        <li>Dodawanie państw</li>
+        <li>Moderacja Discord</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<footer>
+  © 2026 SlayMC - Edycja 1
+</footer>
+
+<script>
+  function checkCode() {
+    const code = document.getElementById("code").value;
+    if(code === "211501") {
+      document.getElementById("panel").classList.remove("hidden");
+    } else {
+      alert("Zły kod!");
+    }
+  }
+</script>
+
+</body>
+</html>
